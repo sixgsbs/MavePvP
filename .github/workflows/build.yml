@@ -7,16 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: unzip -o hitbox-range-1.21.11.zip -d src-mod
       - run: |
-          BLUR=$(curl -sfG https://api.modrinth.com/v2/project/motionblur-plus/version \
-            --data-urlencode 'loaders=["fabric"]' \
-            --data-urlencode 'game_versions=["1.21.11"]' | jq -er '.[0].id')
-          cat >> src-mod/build.gradle <<EOF
+          cat >> src-mod/build.gradle <<'EOF'
           repositories { maven { url = 'https://api.modrinth.com/maven' } }
-          dependencies {
-            include 'maven.modrinth:combat-hitboxes:1.0.10'
-            include 'maven.modrinth:GfoMZ9Ly:TceBEtTK'
-            include 'maven.modrinth:motionblur-plus:$BLUR'
-          }
+          dependencies { include 'maven.modrinth:combat-hitboxes:1.0.10' }
           EOF
       - uses: actions/setup-java@v4
         with:
